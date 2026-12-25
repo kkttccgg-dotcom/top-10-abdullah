@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>توب 10 مع عبد الله</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3ead6;--card:#fbf6e9;--slot:#e9e0ca;--ink:#17120e;--p:#521ba8;--pt:#521ba8;--y:#f0c23c;--r:#a92116;--rs:#f6d5d0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#19131f;--card:#271f31;--slot:#221b2b;--ink:#f4edde;--pt:#c3a6ff;--rs:#4a2226;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#19131f;--card:#271f31;--slot:#221b2b;--ink:#f4edde;--pt:#c3a6ff;--rs:#4a2226;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Alexandria,Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 14px;text-align:center}
+h1{font-size:2.6rem;margin:0 0 20px}h1 b{color:var(--pt);border-bottom:6px solid var(--y)}
+#home h1{font-size:4.5rem;margin:22vh 0 48px}
+button,input{font:inherit;color:inherit;border-radius:14px}
+button{cursor:pointer;border:0;padding:12px 22px;background:var(--p);color:#fff;font-weight:600}
+#topics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.topic{padding:10px 6px;min-height:56px;font-size:.78rem;background:var(--card);color:var(--ink);border:2px solid var(--p)}
+h2{background:var(--card);padding:14px;border-radius:16px;font-size:1.15rem;margin:0 0 6px}
+small{display:block;opacity:.7;margin-bottom:10px}
+form{display:flex;gap:8px;background:var(--card);border:2px solid var(--p);border-radius:18px;padding:6px}
+input{flex:1;min-width:0;border:0;background:none;padding:8px}
+#msg{min-height:1.6em;margin:8px;font-weight:600}
+.bar{display:flex;justify-content:space-between;margin-bottom:10px}.x{color:var(--r);letter-spacing:4px}
+ol{list-style:none;padding:0;margin:0;display:grid;grid-template:repeat(5,auto)/1fr 1fr;grid-auto-flow:column;gap:8px}
+li{display:flex;align-items:center;gap:8px;background:var(--slot);border-radius:14px;padding:8px;min-height:52px;text-align:start;font-size:.85rem}
+li i{font-style:normal;font-weight:800;background:var(--card);color:var(--pt);border-radius:9px;min-width:32px;padding:5px;text-align:center}
+li.ok{background:var(--card);outline:2px solid var(--y)}li.ok i{background:var(--y);color:#17120e}li.miss{background:var(--rs)}
+.nav{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.by{margin:-8px 0 24px;font-size:1.25rem;font-weight:600}#home h1{margin-bottom:24px}[hidden]{display:none!important}
+</style></head><body><main>
+<section id="home"><h1>توب <b>10</b></h1><p class="by">مع عبد الله</p><form id="nf"><input id="name" required maxlength="20" autocomplete="off" placeholder="اكتب اسمك" aria-label="اسمك"><button>لعبة</button></form></section>
+<section id="list" hidden><h1>توب <b>10</b></h1><p class="by">مع عبد الله</p><p id="hello"></p><div id="topics"></div><button id="newp">لاعب جديد</button></section>
+<section id="game" hidden><h2 id="title"></h2><small id="note"></small>
+<form id="f"><input id="in" autocomplete="off" placeholder="اكتب إجابتك..." aria-label="إجابتك"><button id="go">خمّن</button></form>
+<div id="msg" role="status"></div><div class="bar"><span id="score"></span><span class="x" id="lives" aria-label="المحاولات"></span></div>
+<ol id="slots"></ol><div class="nav"><button id="again">إعادة اللعب</button><button id="back">المواضيع</button></div></section>
+</main><script>
+const T=[
+["أشهر الوظائف","ترتيب تقديري، ما فيه إحصائية رسمية للشهرة",[
+"طبيب|دكتور","معلم|مدرس|استاذ","مهندس","ممرض|تمريض|ممرضة","شرطي|ضابط|شرطة|عسكري","محامي","طيار|كابتن طيار","مبرمج|مطور","محاسب","طباخ|شيف"]],
+["أكثر الألعاب مبيعاً","حسب أرقام الناشرين، ديسمبر 2026",[
+"ماينكرافت|minecraft","جي تي اي 5|GTA V|قراند 5|جراند 5|حرامي السيارات 5|gta 5|قراند|gta","ريد ديد ريدمبشن 2|ريد ديد 2|ريد ديد|rdr2","وي سبورتس|wii sports","ببجي|pubg","ماريو كارت 8|ماريو كارت 8 ديلوكس|mario kart 8","تيراريا|terraria","ذا ويتشر 3|ويتشر 3|ويتشر|witcher 3","هيومن فول فلات|human fall flat","انيمال كروسينج|انيمال كروسنق|animal crossing"]],
+["أكثر الألعاب تحقيقاً للأموال","إيرادات معلنة أو تقديرية، وبعضها يشمل السلسلة كاملة",[
+"دنجن فايتر|دنجن فايتر اونلاين|dungeon fighter|dnf","فورتنايت|فورت نايت|fortnite","كاندي كراش|كاندي كرش|candy crush","اونر اوف كينجز|honor of kings","كروس فاير|crossfire","مونستر سترايك|monster strike","كلاش اوف كلانس|كلاش|clash of clans","جي تي اي 5|GTA V|قراند 5|جراند 5|حرامي السيارات 5|gta 5|قراند|gta","بوكيمون قو|بوكيمون جو|pokemon go","ليق اوف ليجندز|ليج اوف ليجندز|لول|league of legends|lol"]],
+["أكثر منصات التواصل استخداماً","تقريبي حسب المستخدمين الشهريين، ويشمل تطبيقات المراسلة",[
+"فيسبوك|فيس بوك|facebook","واتساب|واتس اب|واتس|whatsapp","انستقرام|انستغرام|انستا|instagram","يوتيوب|youtube","تيك توك|tiktok","وي تشات|wechat","تيليجرام|تلجرام|تلغرام|telegram","ماسنجر|مسنجر|messenger","سناب شات|سناب|snapchat","ريديت|reddit"]],
+["أندية كرة القدم الأكثر تتويجاً بدوري الأبطال","حتى 2026. المركزان 9 و10 يقبلان أي نادٍ من أصحاب اللقبين",[
+"ريال مدريد|الريال|real madrid","ميلان|اي سي ميلان|milan","ليفربول|liverpool","بايرن ميونخ|بايرن|bayern","برشلونة|برشا|barcelona","اياكس|ajax","انتر ميلان|انتر|inter","مانشستر يونايتد|مان يونايتد|اليونايتد|manchester united","باريس سان جيرمان|باريس|psg","تشيلسي|chelsea"]],
+["أشهر شخصيات الألعاب","على مستوى العالم، ترتيب تقديري",[
+"ماريو|سوبر ماريو","بيكاتشو|بكاتشو","سونيك|سونك","باكمان|باك مان","لينك","لارا كروفت|لارا","كريتوس","ستيف|ستيف ماينكرافت","كراش بانديكوت|كراش","ماستر شيف"]],
+["أكثر الشركات قيمة سوقية","ديسمبر 2026 وتتغير يومياً. المركزان 9 و10 متقاربان",[
+"ابل|apple","انفيديا|nvidia","قوقل|جوجل|غوغل|الفابت|google|alphabet","مايكروسوفت|microsoft","امازون|amazon","تي اس ام سي|tsmc","سبيس اكس|spacex","برودكوم|broadcom","ارامكو|ارامكو السعودية|aramco","ميتا|فيسبوك|meta"]],
+["أشهر شخصيات الأنمي","ترتيب تقديري",[
+"غوكو|قوكو|جوكو","ناروتو","لوفي","كونان|المحقق كونان","فيجيتا|فيغيتا","ساسكي","زورو","ليفاي","كابتن ماجد|ماجد","غرندايزر|قرندايزر|جرندايزر"]],
+["أكثر أجهزة الكونسول مبيعاً","حسب أرقام المبيعات، ديسمبر 2026",[
+"بلايستيشن 2|سوني 2|ps2","نينتندو سويتش|سويتش|switch","نينتندو دي اس|دي اس|ds","قيم بوي|جيم بوي|قيمبوي|game boy","بلايستيشن 4|سوني 4|ps4","بلايستيشن 5|سوني 5|ps5","بلايستيشن 1|بلايستيشن|سوني 1|ps1","وي|نينتندو وي|wii","بلايستيشن 3|سوني 3|ps3","اكس بوكس 360|xbox 360"]],
+["أشهر شخصيات الكرتون","ترتيب تقديري",[
+"ميكي ماوس|ميكي","سبونج بوب|سبونج|سبونجبوب","توم","جيري","باغز باني|باقز باني|بقز بني","دونالد داك|بطوط","سكوبي دو|سكوبي","هومر سيمبسون|هومر","النمر الوردي","باباي"]],
+["أكثر الشخصيات بحثاً في السعودية","حسب قوقل 2026: الأسرع صعوداً في البحث",["ميسي|ليونيل ميسي","همام الهمامي|همام","شامل حسين|شميل حسين","فايبهاف سوريافانشي|سوريافانشي|فيبهاف|فايبهاف","مبابي|امبابي|كيليان مبابي","حسام حسن","هالاند|ايرلينغ هالاند|هالند","ساقب حسين","معاذ صداقت","هيا مرعشلي"]],
+["أكثر ما بحث عنه في السعودية","حسب قوقل 2026: الأسرع صعوداً في البحث",["كأس العالم|كاس العالم 2026|المونديال","منصة سديد|سديد","بوابة التعليم","تريند 67|ترند 67|67","منصة أبعاد|ابعاد","جيميناي|جمني|جيمني|gemini","كلود|claude","حرب إيران|ايران","مطار الملك خالد|مطار الملك خالد الدولي|مطار الرياض","منصة قبول|قبول"]],
+["أشهر المسلسلات السعودية","ترتيب تقديري",["طاش ما طاش|طاش","شباب البومب","العاصوف","سيلفي","رشاش","شارع الأعشى","مخرج 7|مخرج سبعة","بيني وبينك","سكة سفر","تكي"]],
+["أكبر الشركات السعودية قيمة سوقية","القيمة تتغير يومياً",["أرامكو|ارامكو السعودية","الراجحي|مصرف الراجحي|بنك الراجحي","معادن","البنك الأهلي|الأهلي السعودي|الأهلي","إس تي سي|stc|الاتصالات السعودية|اس تي سي","سابك","أكوا باور|اكوا","بنك الرياض","سليمان الحبيب|الحبيب","الإنماء|بنك الإنماء|مصرف الإنماء"]],
+["أكبر الدول مساحة","على مستوى العالم",["روسيا","كندا","أمريكا|امريكا|الولايات المتحدة","الصين","البرازيل","أستراليا|استراليا","الهند","الأرجنتين","كازاخستان","الجزائر"]],
+["أكثر الأندية السعودية بطولات","إجمالي البطولات، وهنا 9 مراكز فقط",["الهلال","الاتحاد","الأهلي","النصر","الشباب","الاتفاق","القادسية","الفتح","التعاون"],[],9],
+["أغلى لاعبي الدوري السعودي","حسب ترانسفير ماركت، ديسمبر 2026. المركز 10 متساوٍ بين عدة لاعبين",["ريندرز|رايندرز","مارتينيلي","ترينكاو|ترينكاو فرانسيسكو|ترينكاو","سمرفيل|سامرفيل","جواو فيليكس|فيليكس","ريتيغي|ريتيجي|ريتيقي","سبيرتسيان|سبرتسيان","ريتشارد ريوس|ريوس","نيفيز|روبن نيفيز|نيفيش"],["أولي واتكينز|واتكينز","سار","ميلو|إنزو ميلو"]],
+["أشهر المسلسلات الخليجية","ترتيب تقديري",["درب الزلق","طاش ما طاش|طاش","خالتي قماشة|خالتي قماشه","رقية وسبيكة","ساهر الليل","فريج","زوارة خميس","أمنا رويحة الجنة|امنا رويحه الجنه","شباب البومب","سيلفي"]],
+["أعلى الدول دخلاً للفرد","صندوق النقد الدولي، تقديرات أكتوبر 2026",["ليختنشتاين|لختنشتاين","لوكسمبورغ|لوكسمبورج","أيرلندا|ايرلندا","سويسرا","النرويج","سنغافورة","أيسلندا|ايسلندا","أمريكا|الولايات المتحدة","الدنمارك|دنمارك","هولندا"]],
+["أغلى الدول معيشة","مؤشر نامبيو 2026، ويشمل أقاليم مثل برمودا",["برمودا","جزر كايمان|كايمان","سويسرا","جزر سليمان|سليمان","تركمانستان","الباهاما|جزر البهاما|البهاما|باهاماس","أيسلندا|ايسلندا","جيرزي|جيرسي","سنغافورة","إسرائيل"]],
+["أكبر ناتج محلي للدول","صندوق النقد الدولي، تقديرات أكتوبر 2026",["أمريكا|الولايات المتحدة","الصين","ألمانيا|المانيا","اليابان","بريطانيا|المملكة المتحدة|انجلترا","الهند","فرنسا","روسيا","إيطاليا|ايطاليا","البرازيل"]],
+["أقل ناتج محلي للدول","تقديرات 2026. المركز 10 متقارب",["توفالو","ناورو","جزر مارشال|مارشال","بالاو","كيريباتي|كيريباس","ميكرونيزيا|مايكرونيزيا","تونغا|تونجا","دومينيكا","ساو تومي وبرينسيبي|ساو تومي"],["سانت كيتس ونيفيس|سانت كيتس","ساموا"]],
+["أغلى شركات السيارات قيمة سوقية","ديسمبر 2026 وتتغير يومياً. المركز 10 متقارب",["تسلا","تويوتا","بي واي دي|byd","فيراري|فراري","جنرال موتورز|جي ام|gm","هيونداي|هونداي","ماروتي سوزوكي|ماروتي|سوزوكي","فورد","ماهيندرا|ماهندرا"],["بي ام دبليو|bmw","مرسيدس|مرسيدس بنز","فولكس واجن|فولكس فاجن|فولكسفاغن","شاومي"]],
+["أكثر السيارات مبيعاً في السعودية","من يناير إلى سبتمبر 2026، حسب المربع نت",["كامري|تويوتا كامري","أكسنت|هيونداي أكسنت|اكسنت","يارس|تويوتا يارس","النترا|هيونداي النترا|إلنترا","توروس|تورس|فورد تورس|فورد توروس","هايلكس|تويوتا هايلكس|هايلوكس","بيجاس|كيا بيجاس","إكس تريل|نيسان اكس تريل|اكستريل","ديزاير|سوزوكي ديزاير","دي ماكس|ديماكس|ايسوزو دي ماكس|ايسوزو"]]
+];
+const $=id=>document.getElementById(id);
+const n=s=>s.toLowerCase().replace(/[\u064B-\u0652ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/(^|\s)ال/g,'$1').replace(/[^a-z0-9\u0621-\u064A]/g,'');
+let cur,found,lives,pool;
+const show=id=>['home','list','game'].forEach(s=>$(s).hidden=s!==id);
+const hit=(e,g)=>e.split('|').some(a=>n(a)===g);
+function start(i){cur=i;found=Array(T[i][4]||10).fill(null);lives=5;pool=[...(T[i][3]||[])];
+$('title').textContent=T[i][0];$('note').textContent=T[i][1];$('msg').textContent='';$('in').value='';show('game');draw()}
+function draw(){const c=found.filter(Boolean).length,over=!lives||c===found.length,rest=[...pool];
+$('score').textContent=`وجدت ${c} من ${found.length}`;$('lives').textContent='✕'.repeat(5-lives)+'●'.repeat(lives);
+$('slots').innerHTML=found.map((f,k)=>{const e=T[cur][2][k]||(over&&rest.shift());const t=f||(over?e.split('|')[0]:'؟؟؟؟؟؟');
+return `<li class="${f?'ok':over?'miss':''}"><i>${k+1}</i><span>${t}</span></li>`}).join('');
+$('in').disabled=$('go').disabled=over;if(over)$('msg').textContent=c===found.length?'🏆 كفو! جبتها كلها':'انتهت اللعبة'}
+$('f').onsubmit=ev=>{ev.preventDefault();const g=n($('in').value);if(!g||!lives)return;$('in').value='';
+const main=T[cur][2];let k=main.findIndex(e=>hit(e,g)),name=k>=0&&main[k].split('|')[0];
+if(k<0){const p=pool.findIndex(e=>hit(e,g));if(p>=0){const s=found.indexOf(null,main.length);if(s>=0){k=s;name=pool.splice(p,1)[0].split('|')[0]}}}
+if(k>=0&&found[k]){$('msg').textContent='جبتها من قبل';return}
+if(k>=0){found[k]=name;$('msg').textContent='إجابة صحيحة ✓'}else{lives--;$('msg').textContent='ليست ضمن التوب 10 ✕'}draw()};
+T.forEach((t,i)=>{const b=document.createElement('button');b.className='topic';b.textContent=t[0];b.onclick=()=>start(i);$('topics').append(b)});
+$('back').onclick=()=>show('list');$('nf').onsubmit=e=>{e.preventDefault();const v=$('name').value.trim();if(!v)return;$('hello').textContent='هلا '+v;show('list')};$('newp').onclick=()=>{$('name').value='';show('home')};$('again').onclick=()=>start(cur);
+</script></body></html>
